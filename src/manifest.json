@@ -1,0 +1,52 @@
+{
+    "name": "BH Desk",
+    "description": "This is offline-first assistant",
+    "version" : "1.0" ,
+    "manifest_version": 3,
+    "action":{
+        "default_popup":"ui/pop_up/pop_up.html"
+    },
+    "icons": {
+    "16": "ui/assets/icon16.png",
+    "48": "ui/assets/icon48.png",
+    "128": "ui/assets/icon128.png"
+  },
+    "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "tabGroups",
+    "scripting",
+    "contextMenus",
+    "sidePanel",
+    "alarms"
+    ],
+    
+    "host_permissions": ["<all_urls>"],
+
+    "side_panel":{
+        "default_path":"ui/panel/panel.html"
+    }
+    ,
+    "web_accessible_resources":[
+        {
+            "resources": ["ui/assets/*"],
+            "matches":["<all_urls>"]
+    }
+    ],
+    "content_scripts": [
+        {
+        "matches": ["<all_urls>"],
+        "js": ["./content/highlight.js" , "content/suggestions.js" ],    
+         "run_at": "document_idle"
+        }
+    ],
+    "background": 
+        {
+            "service_worker": "background/index.js",
+            "type": "module"
+        }
+    
+    
+
+}
